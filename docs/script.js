@@ -10,7 +10,7 @@ const APP_URL = "https://app.tej2.com";
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Liens "Lancer / Ouvrir l'application" — les paramètres de l'adresse (liens suivis utm_*, parrainage ref) suivent vers
+  // Boutons qui ouvrent l'application (« Lancer l'app », « Démarrer », « Choisir … ») — les paramètres de l'adresse (liens suivis utm_*, parrainage ref) suivent vers
   // l'application, qui note ainsi d'où viennent les inscrits ; sans lien suivi, la venue est « vitrine ».
   function lienApp() {
     const q = new URLSearchParams(window.location.search);
@@ -18,7 +18,7 @@ const APP_URL = "https://app.tej2.com";
     if (!suivi) q.set("utm_source", "vitrine");
     return APP_URL + "/?" + q.toString();
   }
-  document.querySelectorAll("#launchApp, .nav-cta").forEach(function (el) {
+  document.querySelectorAll("#launchApp, .nav-cta, .ouvre-app").forEach(function (el) {
     el.addEventListener("click", function (e) {
       if (APP_URL && APP_URL !== "#") {
         e.preventDefault();
